@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Financial PDF Extraction</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    .card { max-width: 720px; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
+    .row { margin: .5rem 0; }
+    label { display: block; margin-bottom: .25rem; font-weight: bold; }
+    input[type="text"], input[type="file"] { width: 100%; }
+    button { padding: .5rem 1rem; }
+    pre { background: #f7f7f7; padding: 1rem; border-radius: 6px; overflow: auto; }
+    .muted { color: #666; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <h1>Financial PDF Extraction</h1>
+  <div class="card">
+    <form id="uploadForm">
+      <div class="row">
+        <label for="userId">User ID</label>
+        <input id="userId" name="userId" type="text" value="U1" required />
+      </div>
+      <div class="row">
+        <label for="pdf">Bank Statement PDF</label>
+        <input id="pdf" name="pdf" type="file" accept="application/pdf" required />
+      </div>
+      <div class="row">
+        <button type="submit">Upload & Ingest</button>
+      </div>
+    </form>
+    <p class="muted">This will parse the PDF, normalize transactions, store them in MongoDB, and show a summary.</p>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('uploadForm');
+    const result = document.getElementById('result');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      result.innerHTML = 'Processing...';
+      const fd = new FormData(form);
+      try {
+        const res = await fetch('/transactions/upload', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data && data.error || 'Upload failed');
+        result.innerHTML = `<p><strong>Inserted:</strong> ${data.inserted}</p><p><strong>Sample:</strong></p><pre>${JSON.stringify(data.sample, null, 2)}</pre>`;
+      } catch (err) {
+        result.innerHTML = `<pre style="color:#b00;">${err.message || err}</pre>`;
+      }
+    });
+  </script>
+</body>
+</html>

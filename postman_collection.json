@@ -1,0 +1,88 @@
+{
+  "info": {
+    "name": "Financial PDF Extraction API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "8d0a0a3e-8b6f-4d1e-9b0a-000000000000"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://localhost:3000/health", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["health"] }
+      }
+    },
+    {
+      "name": "List Transactions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/transactions?userId={{userId}}&month=2025-01",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["transactions"],
+          "query": [
+            {"key": "userId", "value": "{{userId}}"},
+            {"key": "month", "value": "2025-01"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter by Category",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/transactions?userId={{userId}}&category=Food&start=2025-01-01&end=2025-01-31",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["transactions"],
+          "query": [
+            {"key": "userId", "value": "{{userId}}"},
+            {"key": "category", "value": "Food"},
+            {"key": "start", "value": "2025-01-01"},
+            {"key": "end", "value": "2025-01-31"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Summary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/transactions/summary?userId={{userId}}&start=2025-01-01&end=2025-01-31",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["transactions", "summary"],
+          "query": [
+            {"key": "userId", "value": "{{userId}}"},
+            {"key": "start", "value": "2025-01-01"},
+            {"key": "end", "value": "2025-01-31"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ingest PDF",
+      "request": {
+        "method": "POST",
+        "header": [ {"key": "Content-Type", "value": "application/json"} ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pdfPath\": \"data/sample_pdfs/statement.pdf\",\n  \"userId\": \"U1\"\n}"
+        },
+        "url": { "raw": "http://localhost:3000/transactions/ingest", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["transactions", "ingest"] }
+      }
+    }
+  ],
+  "event": [],
+  "variable": [ {"key": "userId", "value": "U1"} ]
+}
